@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifying &amp; Preparing Your Link</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 20% 20%, #e8f1ff 0%, #f4f7fc 45%, #e6eefc 100%);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(255, 255, 255, 0.9);
+      --text-primary: #1a202c;
+      --text-secondary: #5a6679;
+      --slot-bg: rgba(241, 245, 249, 0.9);
+      --slot-border: rgba(148, 163, 184, 0.45);
+      --tile-bg: #ffffff;
+      --tile-border: rgba(148, 163, 184, 0.35);
+      --accent: #0067c0;
+      --accent-hover: #005ba1;
+      --shadow-soft: 0 20px 50px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --blob-1: rgba(66, 133, 244, 0.18);
+      --blob-2: rgba(52, 168, 83, 0.12);
+      --blob-3: rgba(251, 188, 5, 0.12);
+    }
+
+    body.dark {
+      --bg-gradient: radial-gradient(circle at 20% 20%, #0f1b2e 0%, #0b1120 50%, #111827 100%);
+      --card-bg: rgba(30, 41, 59, 0.72);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --slot-bg: rgba(15, 23, 42, 0.65);
+      --slot-border: rgba(148, 163, 184, 0.28);
+      --tile-bg: #1e293b;
+      --tile-border: rgba(255, 255, 255, 0.14);
+      --accent: #4c9aff;
+      --accent-hover: #60a5fa;
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(0, 0, 0, 0.25);
+      --blob-1: rgba(66, 133, 244, 0.22);
+      --blob-2: rgba(52, 168, 83, 0.14);
+      --blob-3: rgba(234, 67, 53, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.3s ease;
+    }
+
+    /* Ambient Windows 11 OOBE Floating Blobs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+    .blob-1 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: var(--blob-1);
+      top: -10%;
+      left: -8%;
+    }
+    .blob-2 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 460px;
+      max-height: 460px;
+      background: var(--blob-2);
+      bottom: -12%;
+      right: -8%;
+      animation-delay: -6s;
+    }
+    .blob-3 {
+      width: 30vw;
+      height: 30vw;
+      max-width: 360px;
+      max-height: 360px;
+      background: var(--blob-3);
+      top: 40%;
+      left: 55%;
+      animation-delay: -12s;
+    }
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.08); }
+    }
+
+    /* Frosted Glass Card */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow-soft);
+      transition: background 0.4s ease, border-color 0.4s ease, transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    /* Google 4-Color Spinning Ring */
+    .google-spinner {
+      width: 68px;
+      height: 68px;
+      animation: rotateSpinner 2s linear infinite;
+    }
+    .google-spinner circle {
+      fill: none;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-dasharray: 1, 200;
+      stroke-dashoffset: 0;
+      animation: dashSpinner 1.5s ease-in-out infinite, colorSpinner 6s ease-in-out infinite;
+    }
+    @keyframes rotateSpinner {
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes dashSpinner {
+      0% { stroke-dasharray: 1, 200; stroke-dashoffset: 0; }
+      50% { stroke-dasharray: 89, 200; stroke-dashoffset: -35px; }
+      100% { stroke-dasharray: 89, 200; stroke-dashoffset: -124px; }
+    }
+    @keyframes colorSpinner {
+      0%, 100% { stroke: #4285F4; }
+      25% { stroke: #EA4335; }
+      50% { stroke: #FBBC05; }
+      75% { stroke: #34A853; }
+    }
+
+    /* Google 4-Color Orbiting/Bouncing Dots */
+    .google-dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+    .g-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: bounceDot 1.4s ease-in-out infinite;
+    }
+    .g-dot:nth-child(1) { background: #4285F4; animation-delay: 0s; }
+    .g-dot:nth-child(2) { background: #EA4335; animation-delay: 0.16s; }
+    .g-dot:nth-child(3) { background: #FBBC05; animation-delay: 0.32s; }
+    .g-dot:nth-child(4) { background: #34A853; animation-delay: 0.48s; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: translateY(0) scale(0.85); opacity: 0.65; }
+      40% { transform: translateY(-10px) scale(1.1); opacity: 1; }
+    }
+
+    /* Status Message Transition */
+    .status-text-enter {
+      animation: statusSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .status-text-exit {
+      animation: statusFadeOut 0.3s ease forwards;
+    }
+    @keyframes statusSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes statusFadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-10px); }
+    }
+
+    /* Progress Bar Shimmer */
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #4285F4, #34A853, #FBBC05, #EA4335, #4285F4);
+      background-size: 300% 100%;
+      animation: shimmerGradient 4s linear infinite;
+      transition: width 0.25s linear;
+    }
+    @keyframes shimmerGradient {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* Phase Transitions */
+    .phase {
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .phase-hidden {
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+    .phase-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      position: relative;
+      visibility: visible;
+    }
+
+    /* Captcha Tiles & Slots */
+    .letter-slot {
+      background: var(--slot-bg);
+      border: 2px dashed var(--slot-border);
+      transition: all 0.2s ease;
+    }
+    .letter-slot.drag-over {
+      border-color: #4285F4;
+      background: rgba(66, 133, 244, 0.12);
+      transform: scale(1.06);
+    }
+    .letter-slot.filled {
+      border-style: solid;
+      border-color: rgba(66, 133, 244, 0.45);
+      background: transparent;
+    }
+
+    .letter-tile {
+      background: var(--tile-bg);
+      border: 1px solid var(--tile-border);
+      color: var(--text-primary);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+    .letter-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(66, 133, 244, 0.18);
+      border-color: #4285F4;
+    }
+    .letter-tile:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+    .letter-tile.dragging {
+      opacity: 0.4;
+      transform: scale(0.92);
+    }
+
+    /* Error Shake Animation */
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shakeX 0.42s ease-in-out;
+    }
+
+    /* Checkmark Draw Animation */
+    .checkmark-circle {
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      stroke-width: 3;
+      stroke: #34A853;
+      fill: none;
+      animation: strokeCircle 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+    .checkmark-check {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke: #34A853;
+      fill: none;
+      animation: strokeCheck 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.45s forwards;
+    }
+    @keyframes strokeCircle {
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes strokeCheck {
+      100% { stroke-dashoffset: 0; }
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6">
+
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Theme Toggle Button -->
+  <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+    class="fixed top-4 right-4 z-20 p-2.5 rounded-full glass-card text-sm flex items-center justify-center hover:scale-105 active:scale-95 transition">
+    <svg id="iconSun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.73 0l-.7-.7M6.34 6.34l-.7-.7M12 7a5 5 0 100 10 5 5 0 000-10z"/>
+    </svg>
+    <svg id="iconMoon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+    </svg>
+  </button>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-lg mx-auto">
+
+    <!-- PHASE 1: LOADING PHASE (20 Seconds Total) -->
+    <section id="loadingPhase" class="phase phase-active flex flex-col items-center justify-center text-center px-4 py-12">
+      <!-- Google 4-Color Spinning Ring -->
+      <div class="relative mb-8 flex items-center justify-center">
+        <svg class="google-spinner" viewBox="25 25 50 50" aria-hidden="true">
+          <circle cx="50" cy="50" r="20"></circle>
+        </svg>
+      </div>
+
+      <!-- Status Message -->
+      <div class="min-h-[3.5rem] flex items-center justify-center mb-3">
+        <h1 id="statusMessage" class="text-2xl sm:text-3xl font-semibold tracking-tight status-text-enter">
+          Verifying browser
+        </h1>
+      </div>
+
+      <!-- Google 4-Color Bouncing Dots -->
+      <div class="google-dots mb-8" aria-hidden="true">
+        <span class="g-dot"></span>
+        <span class="g-dot"></span>
+        <span class="g-dot"></span>
+        <span class="g-dot"></span>
+      </div>
+
+      <!-- Windows 11-Style Progress Bar -->
+      <div class="w-full max-w-sm">
+        <div class="h-1.5 w-full rounded-full overflow-hidden mb-3" style="background: rgba(148, 163, 184, 0.25);">
+          <div id="progressBarFill" class="h-full rounded-full progress-bar-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs font-medium" style="color: var(--text-secondary);">
+          <span id="stepIndicator">Step 1 of 4</span>
+          <span id="percentIndicator">0%</span>
+        </div>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="mt-8 text-xs sm:text-sm" style="color: var(--text-secondary);">
+        Do not turn off or close this window
+      </p>
+    </section>
+
+    <!-- PHASE 2: CAPTCHA VERIFICATION PHASE -->
+    <section id="captchaPhase" class="phase phase-hidden w-full">
+      <div id="captchaCard" class="glass-card rounded-3xl p-6 sm:p-8 w-full">
+        <!-- Header -->
+        <div class="text-center mb-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-3"
+               style="background: rgba(66, 133, 244, 0.12); color: #4285F4;">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            Security Verification
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Arrange the Passkey</h2>
+          <p class="text-sm mt-1.5" style="color: var(--text-secondary);">
+            Combine the letters to form a common word you know.
+          </p>
+        </div>
+
+        <!-- Answer Slots -->
+        <div class="mb-6">
+          <p class="text-xs font-medium uppercase tracking-wider mb-2.5 text-center" style="color: var(--text-secondary);">
+            Your Answer
+          </p>
+          <div id="answerSlots" class="grid grid-cols-7 gap-1.5 sm:gap-2.5 justify-items-center"></div>
+        </div>
+
+        <!-- Scrambled Letter Bank -->
+        <div class="mb-6">
+          <p class="text-xs font-medium uppercase tracking-wider mb-2.5 text-center" style="color: var(--text-secondary);">
+            Click or Drag Letters
+          </p>
+          <div id="letterBank"
+               class="min-h-[60px] p-3 rounded-2xl flex flex-wrap items-center justify-center gap-2 transition"
+               style="background: var(--slot-bg); border: 1px solid var(--slot-border);">
+          </div>
+        </div>
+
+        <!-- Inline Feedback Message -->
+        <div id="feedbackMsg" class="min-h-[24px] text-center text-sm font-medium mb-4 transition"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col gap-3">
+          <button id="verifyBtn" type="button"
+            class="w-full py-3 px-4 rounded-xl text-white font-semibold text-sm sm:text-base shadow-md transition active:scale-[0.98]"
+            style="background: linear-gradient(135deg, #4285F4, #0067c0);">
+            Verify &amp; Log In
+          </button>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button id="shuffleBtn" type="button"
+              class="py-2.5 px-4 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition active:scale-[0.97]"
+              style="background: var(--slot-bg); border: 1px solid var(--slot-border); color: var(--text-primary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              Shuffle
+            </button>
+
+            <button id="resetBtn" type="button"
+              class="py-2.5 px-4 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition active:scale-[0.97]"
+              style="background: var(--slot-bg); border: 1px solid var(--slot-border); color: var(--text-primary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3: SUCCESS PHASE -->
+    <section id="successPhase" class="phase phase-hidden w-full">
+      <div class="glass-card rounded-3xl p-8 sm:p-10 text-center w-full">
+        <!-- Animated Green Checkmark -->
+        <div class="w-20 h-20 mx-auto mb-5 flex items-center justify-center">
+          <svg viewBox="0 0 52 52" class="w-20 h-20">
+            <circle class="checkmark-circle" cx="26" cy="26" r="24" />
+            <path class="checkmark-check" d="M14.5 27.2l7.1 7.2 16-16.8" />
+          </svg>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Verification Complete</h2>
+        <p class="text-sm sm:text-base mb-8" style="color: var(--text-secondary);">
+          Passkey accepted. Your secure destination link is ready.
+        </p>
+
+        <!-- Prominent Link Button -->
+        <a id="destinationLink"
+           href="https://example.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-semibold text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition"
+           style="background: linear-gradient(135deg, #34A853, #1e8e3e);">
+          <span>Continue to Your Link</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+
+        <div class="mt-6">
+          <button id="restartBtn" type="button"
+            class="text-xs font-medium underline underline-offset-4 opacity-75 hover:opacity-100 transition"
+            style="color: var(--text-secondary);">
+            Restart verification flow
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirmation Modal (No native alert/confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="glass-card rounded-2xl p-6 max-w-sm w-full text-center shadow-2xl">
+      <h3 class="text-lg font-bold mb-2">Opening External Link</h3>
+      <p class="text-sm mb-5" style="color: var(--text-secondary);">
+        You are about to open your generated destination link in a new tab.
+      </p>
+      <div class="flex gap-3 justify-center">
+        <button id="modalCancel" type="button"
+          class="px-4 py-2 rounded-xl text-sm font-medium transition"
+          style="background: var(--slot-bg); border: 1px solid var(--slot-border); color: var(--text-primary);">
+          Cancel
+        </button>
+        <button id="modalConfirm" type="button"
+          class="px-5 py-2 rounded-xl text-sm font-semibold text-white transition"
+          style="background: #34A853;">
+          Open Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // ===========================
+      // Configuration
+      // ===========================
+      const TARGET_PASSKEY = "Nyagaka"; // Case-insensitive check
+      const DECOY_COUNT = 3;            // Extra random decoy letters to confuse the user
+      const DECOY_POOL = "bcdeflmopqrstuvwxz".split("");
+      const TOTAL_DURATION_MS = 20000;  // 20 seconds total
+      const STEP_DURATION_MS = 5000;    // 5 seconds per status message
+      const STATUS_MESSAGES = [
+        "Verifying browser",
+        "Establishing connection",
+        "Generating link",
+        "Almost there"
+      ];
+
+      // ===========================
+      // DOM Elements
+      // ===========================
+      const loadingPhase = document.getElementById("loadingPhase");
+      const captchaPhase = document.getElementById("captchaPhase");
+      const successPhase = document.getElementById("successPhase");
+      const captchaCard = document.getElementById("captchaCard");
+
+      const statusMessageEl = document.getElementById("statusMessage");
+      const progressBarFill = document.getElementById("progressBarFill");
+      const stepIndicator = document.getElementById("stepIndicator");
+      const percentIndicator = document.getElementById("percentIndicator");
+
+      const answerSlotsEl = document.getElementById("answerSlots");
+      const letterBankEl = document.getElementById("letterBank");
+      const feedbackMsgEl = document.getElementById("feedbackMsg");
+
+      const verifyBtn = document.getElementById("verifyBtn");
+      const shuffleBtn = document.getElementById("shuffleBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const restartBtn = document.getElementById("restartBtn");
+
+      const destinationLink = document.getElementById("destinationLink");
+      const confirmModal = document.getElementById("confirmModal");
+      const modalCancel = document.getElementById("modalCancel");
+      const modalConfirm = document.getElementById("modalConfirm");
+
+      const themeToggle = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("iconSun");
+      const iconMoon = document.getElementById("iconMoon");
+
+      // ===========================
+      // Theme Toggle
+      // ===========================
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.body.classList.toggle("dark");
+        iconSun.classList.toggle("hidden", !isDark);
+        iconMoon.classList.toggle("hidden", isDark);
+      });
+
+      // ===========================
+      // Phase Helper
+      // ===========================
+      function showPhase(phaseToShow) {
+        [loadingPhase, captchaPhase, successPhase].forEach((phase) => {
+          if (phase === phaseToShow) {
+            phase.classList.remove("phase-hidden");
+            phase.classList.add("phase-active");
+          } else {
+            phase.classList.remove("phase-active");
+            phase.classList.add("phase-hidden");
+          }
+        });
+      }
+
+      // ===========================
+      // Phase 1: Loading Sequence
+      // ===========================
+      let loadingTimer = null;
+
+      function startLoadingSequence() {
+        showPhase(loadingPhase);
+        const startTime = Date.now();
+        let currentStepIndex = 0;
+
+        statusMessageEl.textContent = STATUS_MESSAGES[0];
+        stepIndicator.textContent = "Step 1 of 4";
+        progressBarFill.style.width = "0%";
+        percentIndicator.textContent = "0%";
+
+        if (loadingTimer) clearInterval(loadingTimer);
+
+        loadingTimer = setInterval(() => {
+          const elapsed = Date.now() - startTime;
+          const progress = Math.min((elapsed / TOTAL_DURATION_MS) * 100, 100);
+
+          progressBarFill.style.width = progress.toFixed(1) + "%";
+          percentIndicator.textContent = Math.floor(progress) + "%";
+
+          const newStepIndex = Math.min(
+            Math.floor(elapsed / STEP_DURATION_MS),
+            STATUS_MESSAGES.length - 1
+          );
+
+          if (newStepIndex !== currentStepIndex) {
+            currentStepIndex = newStepIndex;
+            stepIndicator.textContent = `Step ${currentStepIndex + 1} of 4`;
+
+            // Smooth exit & enter transition for status message
+            statusMessageEl.classList.remove("status-text-enter");
+            statusMessageEl.classList.add("status-text-exit");
+
+            setTimeout(() => {
+              statusMessageEl.textContent = STATUS_MESSAGES[currentStepIndex];
+              statusMessageEl.classList.remove("status-text-exit");
+              statusMessageEl.classList.add("status-text-enter");
+            }, 260);
+          }
+
+          if (elapsed >= TOTAL_DURATION_MS) {
+            clearInterval(loadingTimer);
+            loadingTimer = null;
+            setTimeout(() => {
+              initCaptcha();
+              showPhase(captchaPhase);
+            }, 350);
+          }
+        }, 80);
+      }
+
+      // ===========================
+      // Phase 2: Captcha State & Logic
+      // ===========================
+      let tiles = []; // Array of { id, char }
+      let slots = []; // Array of tileId or null (length === TARGET_PASSKEY.length)
+      let draggedTileId = null;
+
+      function createShuffledTiles() {
+        const realChars = TARGET_PASSKEY.split("");
+
+        // Pick 3 random decoy letters
+        const poolCopy = [...DECOY_POOL];
+        const decoyChars = [];
+        for (let i = 0; i < DECOY_COUNT; i++) {
+          const randIdx = Math.floor(Math.random() * poolCopy.length);
+          decoyChars.push(poolCopy.splice(randIdx, 1)[0]);
+        }
+
+        const combinedChars = [...realChars, ...decoyChars];
+        let shuffled;
+        let attempts = 0;
+
+        do {
+          shuffled = [...combinedChars];
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+          attempts++;
+        } while (
+          shuffled.slice(0, TARGET_PASSKEY.length).join("").toLowerCase() === TARGET_PASSKEY.toLowerCase() &&
+          attempts < 20
+        );
+
+        return shuffled.map((char, index) => ({
+          id: `tile-${index}-${Date.now()}`,
+          char
+        }));
+      }
+
+      function initCaptcha() {
+        tiles = createShuffledTiles();
+        slots = new Array(TARGET_PASSKEY.length).fill(null);
+        setFeedback("", "");
+        renderCaptcha();
+      }
+
+      function setFeedback(message, type) {
+        feedbackMsgEl.textContent = message;
+        if (type === "error") {
+          feedbackMsgEl.style.color = "#EA4335";
+        } else if (type === "success") {
+          feedbackMsgEl.style.color = "#34A853";
+        } else {
+          feedbackMsgEl.style.color = "var(--text-secondary)";
+        }
+      }
+
+      function placeTileInFirstEmptySlot(tileId) {
+        const emptyIdx = slots.indexOf(null);
+        if (emptyIdx === -1) return;
+        slots[emptyIdx] = tileId;
+        setFeedback("", "");
+        renderCaptcha();
+      }
+
+      function removeTileFromSlot(slotIndex) {
+        if (slots[slotIndex] !== null) {
+          slots[slotIndex] = null;
+          setFeedback("", "");
+          renderCaptcha();
+        }
+      }
+
+      function moveTileToSlot(tileId, targetSlotIndex) {
+        const existingSlotIndex = slots.indexOf(tileId);
+        const occupantTileId = slots[targetSlotIndex];
+
+        if (existingSlotIndex !== -1) {
+          // Swap between two slots
+          slots[existingSlotIndex] = occupantTileId;
+          slots[targetSlotIndex] = tileId;
+        } else {
+          // From bank into slot (bump occupant back to bank if any)
+          slots[targetSlotIndex] = tileId;
+        }
+        setFeedback("", "");
+        renderCaptcha();
+      }
+
+      function createTileElement(tile, inSlotIndex = null) {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.textContent = tile.char;
+        el.draggable = true;
+        el.dataset.tileId = tile.id;
+        el.className =
+          "letter-tile w-10 h-11 sm:w-12 sm:h-12 rounded-xl font-bold text-lg flex items-center justify-center";
+
+        // Click interaction
+        el.addEventListener("click", () => {
+          if (inSlotIndex !== null) {
+            removeTileFromSlot(inSlotIndex);
+          } else {
+            placeTileInFirstEmptySlot(tile.id);
+          }
+        });
+
+        // Drag events
+        el.addEventListener("dragstart", (e) => {
+          draggedTileId = tile.id;
+          el.classList.add("dragging");
+          e.dataTransfer.setData("text/plain", tile.id);
+          e.dataTransfer.effectAllowed = "move";
+        });
+
+        el.addEventListener("dragend", () => {
+          el.classList.remove("dragging");
+          draggedTileId = null;
+          document.querySelectorAll(".drag-over").forEach((node) => {
+            node.classList.remove("drag-over");
+          });
+        });
+
+        return el;
+      }
+
+      function renderCaptcha() {
+        // Render Answer Slots
+        answerSlotsEl.innerHTML = "";
+        slots.forEach((tileId, index) => {
+          const slotEl = document.createElement("div");
+          slotEl.className =
+            "letter-slot w-10 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center";
+          if (tileId) slotEl.classList.add("filled");
+
+          slotEl.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            slotEl.classList.add("drag-over");
+          });
+          slotEl.addEventListener("dragleave", () => {
+            slotEl.classList.remove("drag-over");
+          });
+          slotEl.addEventListener("drop", (e) => {
+            e.preventDefault();
+            slotEl.classList.remove("drag-over");
+            const id = e.dataTransfer.getData("text/plain") || draggedTileId;
+            if (id) moveTileToSlot(id, index);
+          });
+
+          if (tileId) {
+            const tile = tiles.find((t) => t.id === tileId);
+            if (tile) {
+              slotEl.appendChild(createTileElement(tile, index));
+            }
+          }
+          answerSlotsEl.appendChild(slotEl);
+        });
+
+        // Render Bank (tiles not currently placed in slots)
+        letterBankEl.innerHTML = "";
+        const usedIds = new Set(slots.filter(Boolean));
+        const availableTiles = tiles.filter((t) => !usedIds.has(t.id));
+
+        if (availableTiles.length === 0) {
+          const hint = document.createElement("span");
+          hint.className = "text-xs";
+          hint.style.color = "var(--text-secondary)";
+          hint.textContent = "All letters placed. Click a slot above to return a letter.";
+          letterBankEl.appendChild(hint);
+        } else {
+          availableTiles.forEach((tile) => {
+            letterBankEl.appendChild(createTileElement(tile, null));
+          });
+        }
+      }
+
+      // Allow dropping tiles back into the letter bank
+      letterBankEl.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
+      letterBankEl.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData("text/plain") || draggedTileId;
+        if (!id) return;
+        const slotIdx = slots.indexOf(id);
+        if (slotIdx !== -1) {
+          removeTileFromSlot(slotIdx);
+        }
+      });
+
+      // Captcha Action Buttons
+      shuffleBtn.addEventListener("click", () => {
+        tiles = createShuffledTiles();
+        slots = new Array(TARGET_PASSKEY.length).fill(null);
+        setFeedback("Letters shuffled.", "");
+        renderCaptcha();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        slots = new Array(TARGET_PASSKEY.length).fill(null);
+        setFeedback("", "");
+        renderCaptcha();
+      });
+
+      verifyBtn.addEventListener("click", () => {
+        if (slots.includes(null)) {
+          setFeedback("Please fill all 7 letter slots first.", "error");
+          triggerShake();
+          return;
+        }
+
+        const attempt = slots
+          .map((id) => tiles.find((t) => t.id === id)?.char || "")
+          .join("");
+
+        if (attempt.toLowerCase() === TARGET_PASSKEY.toLowerCase()) {
+          setFeedback("Correct! Redirecting...", "success");
+          setTimeout(() => showPhase(successPhase), 450);
+        } else {
+          setFeedback(`Incorrect order ("${attempt}"). Please try again.`, "error");
+          triggerShake();
+        }
+      });
+
+      function triggerShake() {
+        captchaCard.classList.remove("shake");
+        void captchaCard.offsetWidth; // Reflow to restart animation
+        captchaCard.classList.add("shake");
+      }
+
+      // ===========================
+      // Phase 3: Success Link Modal
+      // ===========================
+      destinationLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        confirmModal.classList.remove("hidden");
+        confirmModal.classList.add("flex");
+      });
+
+      modalCancel.addEventListener("click", () => {
+        confirmModal.classList.add("hidden");
+        confirmModal.classList.remove("flex");
+      });
+
+      modalConfirm.addEventListener("click", () => {
+        confirmModal.classList.add("hidden");
+        confirmModal.classList.remove("flex");
+        window.open(destinationLink.href, "_blank", "noopener,noreferrer");
+      });
+
+      restartBtn.addEventListener("click", () => {
+        startLoadingSequence();
+      });
+
+      // Start on load
+      window.addEventListener("DOMContentLoaded", () => {
+        startLoadingSequence();
+      });
+    })();
+  </script>
+</body>
+</html>
